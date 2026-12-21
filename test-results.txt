@@ -1,0 +1,21 @@
+test_blank (test_core.TestEngine.test_blank) ... ok
+test_db (test_core.TestEngine.test_db) ... ok
+test_filter (test_core.TestEngine.test_filter) ... ok
+test_quiz (test_core.TestEngine.test_quiz) ... ok
+test_recommend (test_core.TestEngine.test_recommend) ... ok
+test_retrieval (test_core.TestEngine.test_retrieval) ... ok
+test_short_summary (test_core.TestEngine.test_short_summary) ... ok
+test_summary (test_core.TestEngine.test_summary) ... ok
+test_unknown (test_core.TestEngine.test_unknown) ... ok
+test_learning_flow (test_ui.TestUI.test_learning_flow) ... 2026-12-17 09:12:26.565 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 09:12:27.266 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.782s
+
+OK
