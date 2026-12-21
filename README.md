@@ -1,68 +1,199 @@
 # EduAssist AI
-**SDG 4 — Quality Education | Lenovo Bharat Cares capstone prototype**
 
-An offline, single-learner study assistant for foundational AI, ML, Python, Deep Learning, NLP and Generative AI. No API keys, subscriptions or GPU required.
+**SDG 4 – Quality Education | Lenovo Bharat Cares Capstone Project**
 
-## Run in Windows VS Code
-1. Install Python 3.11 or 3.12 and Git (for publishing). Extract the ZIP.
-2. In VS Code choose File > Open Folder and select the EduAssistAI directory (the folder containing app.py).
-3. Open Terminal > New Terminal (PowerShell).
+EduAssist AI is an offline, single-learner educational assistant designed to support learning in Artificial Intelligence, Machine Learning, Python, Deep Learning, Natural Language Processing (NLP), and Generative AI.
+
+The application provides an interactive learning experience through an AI Tutor, Notes Studio, Practice Quiz, Progress Tracking, and a searchable Lesson Library. It runs locally without requiring API keys, paid subscriptions, or a GPU.
+
+## Key Features
+
+- **AI Tutor:** Retrieves relevant educational explanations using TF-IDF vectorization and cosine similarity.
+- **Notes Studio:** Summarizes user-provided notes by identifying and ranking important sentences.
+- **Practice Quiz:** Generates randomized concept-based quizzes with explanations and scoring.
+- **My Progress:** Tracks quiz performance, identifies weaker subjects, and recommends areas for revision.
+- **Lesson Library:** Provides searchable educational lessons, examples, and revision tips.
+- **Offline Operation:** Uses local processing and SQLite storage without external AI API dependencies.
+
+## Technology Stack
+
+- **Programming Language:** Python
+- **Frontend:** Streamlit
+- **NLP:** TF-IDF, Cosine Similarity, Scikit-learn
+- **Database:** SQLite
+- **Data Storage:** JSON
+- **Testing:** Python Unittest and Streamlit AppTest
+
+## How It Works
+
+EduAssist AI uses local NLP techniques and predefined educational content to provide relevant learning assistance.
+
+1. The learner interacts with the application through its Streamlit interface.
+2. The AI Tutor processes queries using a TF-IDF word and bigram vectorizer trained on 24 curated lessons.
+3. Cosine similarity identifies relevant educational content using a matching threshold of 0.13.
+4. Notes Studio extracts important sentences using similarity-based ranking.
+5. Practice Quiz generates questions and distractors from the educational lesson library.
+6. Quiz scores and activity information are stored locally using SQLite.
+7. The Progress Dashboard uses recorded quiz performance to recommend subjects for revision.
+
+**Technical Note:** The AI Tutor uses retrieval-based NLP rather than a generative Large Language Model (LLM). Similarity scores do not represent statistical confidence, and retrieved explanations may not always be correct.
+
+## Application Screenshots
+
+Screenshots of the actual working application are available in the project's `screenshots` folder.
+
+They demonstrate the application interface and its major functionalities, including:
+
+- Overview Dashboard
+- AI Tutor
+- Notes Studio
+- Practice Quiz
+- My Progress
+- Lesson Library
+
+[View Application Screenshots](screenshots/)
+
+## Project Structure
+
+```text
+EduAssistAI/
+│
+├── app.py
+├── engine.py
+├── db.py
+├── requirements.txt
+├── README.md
+├── test-results.txt
+│
+├── data/
+│   └── lessons.json
+│
+├── .streamlit/
+│   └── config.toml
+│
+├── tests/
+│
+└── screenshots/
+```
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.11 or 3.12
+- Visual Studio Code (recommended)
+- Git
+
+### Steps to Run
+
+**1. Clone the repository**
+
+```powershell
+git clone https://github.com/suyog-navale/EduAssistAI.git
+cd EduAssistAI
+```
+
+**2. Create a virtual environment**
+
 ```powershell
 py -3.12 -m venv .venv
+```
+
+If Python 3.11 is installed, use `py -3.11` instead.
+
+**3. Activate the virtual environment**
+
+```powershell
 .\.venv\Scripts\Activate.ps1
+```
+
+**4. Install dependencies**
+
+```powershell
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+```
+
+**5. Run the application**
+
+```powershell
 python -m streamlit run app.py
 ```
-If Python 3.11 is installed instead, use `py -3.11`. If PowerShell blocks activation, avoid changing policy:
+
+**6. Open the application**
+
+Navigate to:
+
+`http://localhost:8501`
+
+To stop the application, press `Ctrl + C` in the terminal.
+
+If PowerShell blocks virtual environment activation, use the virtual environment's Python executable directly:
+
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
-Open http://localhost:8501. Stop with Ctrl+C. Internet is needed for the initial Python dependency installation only. Use VS Code's Python: Select Interpreter to choose .venv. If the port is busy, add `--server.port 8502`.
 
-## How it works
-- Overview: live lesson, answer, quiz and accuracy metrics.
-- AI Tutor: TF-IDF word/bigram vectorizer fitted on 24 curated lessons, cosine similarity retrieval and threshold 0.13; subject filter and unmatched-query fallback. Similarity is not statistical confidence. It is not a generative LLM and can retrieve an incorrect lesson.
-- Notes Studio: ranks source sentences by similarity to their TF-IDF centroid, returns the best sentences in original order. It does not invent text or guarantee complete coverage.
-- Practice Quiz: randomly assembles definition-to-concept questions and within-subject distractors from the library. No external AI generation. Answers and explanations appear after submission. Score is stored once per attempt.
-- My Progress: uses aggregate accuracy to recommend weak individual subjects, then unattempted subjects. Export scores as CSV.
-- Lesson Library: searchable lessons, examples and revision tips.
+Internet access is required for the initial dependency installation. The application itself processes learning activities locally.
 
-Data flow: learner input -> Streamlit -> local NLP / quiz functions -> explanation / score -> SQLite for activity and scores -> progress dashboard. Raw notes or queries are not written to SQLite. The single local database is shared by app sessions on the same server; do not expose publicly without authentication and isolation.
+## Testing
 
-## Files
-- app.py — Streamlit interface
-- engine.py — NLP, quiz generation, scoring and recommendations
-- db.py — SQLite access (creates data/progress.sqlite3 on first run)
-- data/lessons.json — original educational lesson content
-- .streamlit/config.toml — green theme, disables usage statistics
-- tests/ — automated core and Streamlit AppTest checks
-- test-results.txt — recorded automated test output
-- screenshots/ — live screenshots when capture is available
+Run the automated test suite using:
 
-## Test
 ```powershell
 python -m unittest discover -s tests -v
 ```
-The tests cover query matching, unknown/blank queries, subject filter, summarization, quiz assembly/scoring, adaptive ranking, persistent storage and a simulated Streamlit end-to-end flow. They do not measure educational outcomes or real-world model accuracy. Example: ask "What is supervised learning?", summarize sample notes, generate a three-question quiz, submit all answers, open My Progress.
 
-## Publish to GitHub (mandatory before submission)
-Sign in at https://github.com/new and create a public repository named EduAssistAI. Do not initialize it with another README. Review source and avoid uploading your local progress database, secret files, or virtual environment (ignored by .gitignore).
-```powershell
-git init
-git add .
-git commit -m "Initial EduAssist AI capstone"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/EduAssistAI.git
-git push -u origin main
-```
-Replace YOUR_USERNAME with your GitHub username. If Git asks for identity, use git config user.name and git config user.email with your preferred values. Authenticate using Git Credential Manager/browser; do not put tokens in source code. Alternatively upload the extracted project files via GitHub's Add file > Upload files, including .streamlit and tests. Open the repository URL in an incognito browser to verify it is accessible. Paste the actual URL in report section 7 and export the final Word document to PDF.
+The tests cover:
 
-## Screenshot checklist
-Run the app and use Windows Win+Shift+S to capture each completed screen: Overview, AI Tutor after a real question, Notes Studio after summarization, Practice Quiz after submission, My Progress with the result, Lesson Library with a lesson expanded. Use screenshots from your actual app (not mockups); insert images in report section 6. The quiz score can be a demonstration result and should be labeled accordingly.
+- Query matching and subject filtering.
+- Unknown and blank query handling.
+- Notes summarization.
+- Quiz generation and scoring.
+- Adaptive subject recommendations.
+- Persistent SQLite storage.
+- Simulated Streamlit end-to-end application flow.
 
-## Limitations and improvement
-The knowledge base is small and English-only. The heuristic match threshold is not calibrated; an unmatched query may still receive an imperfect match. No user accounts, no cloud hosting and no clinical/educational outcome claims. Future enhancements can include multilingual lessons, vetted expanded datasets, user-specific storage, semantic embeddings, richer adaptive practice and accessibility testing.
+These tests verify application functionality but do not measure real-world educational outcomes or guarantee model accuracy.
 
-SDG reference: United Nations Sustainable Development Goal 4 — https://sdgs.un.org/goals/goal4
+## Data Storage and Privacy
+
+EduAssist AI uses a local SQLite database to store learning activity and quiz scores.
+
+- Raw learner notes and queries are not written to SQLite.
+- Quiz scores and activity information are stored locally.
+- The database is created automatically when the application runs for the first time.
+- The application is designed for local, single-learner use.
+
+The application should not be exposed as a public multi-user service without implementing appropriate authentication and data isolation.
+
+## Limitations and Future Enhancements
+
+### Current Limitations
+
+- Limited educational knowledge base containing curated lessons.
+- English-only educational content.
+- TF-IDF-based retrieval may occasionally return irrelevant explanations.
+- No user authentication or cloud-based synchronization.
+- The similarity threshold has not been calibrated against a real-world evaluation dataset.
+
+### Future Enhancements
+
+- Expand the educational knowledge base with verified learning resources.
+- Introduce multilingual learning support.
+- Integrate semantic embeddings for improved content retrieval.
+- Implement individual learner profiles and personalized progress tracking.
+- Improve accessibility and conduct educational usability testing.
+
+## Project Objective and SDG Alignment
+
+EduAssist AI supports **United Nations Sustainable Development Goal 4 (Quality Education)** by providing accessible, technology-assisted learning resources and opportunities for self-paced learning.
+
+The project explores how lightweight AI and NLP techniques can be used to create an accessible educational support system without requiring expensive computing resources or paid AI services.
+
+**SDG 4 Reference:** https://sdgs.un.org/goals/goal4
+
+---
+
+**Developed as part of the Lenovo Bharat Cares Capstone Project.**
